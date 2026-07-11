@@ -1,0 +1,64 @@
+# Byte-compiled / optimized / DLL files
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+
+# C extensions
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+**/venv/
+**/.venv/
+ENV/
+env/
+active_env/
+
+# Node.js
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files (sensitive credentials)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Databases
+*.sqlite3
+*.sqlite3-journal
+
+# IDEs and OS-specific files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+.DS_Store?
+
+# Agent / Tool / History folders
+.history/
+.temp_ag_kit/
+.agent/
+.history
+.temp_ag_kit
+
+# Large zip archives and backup folder
+avproj/
+**/*.zip
+**/*.tar.gz
+**/*.tgz
+**/dist/
+**/staticfiles/
+**/media/
+
+# Ignore script folders which contain scratch/testing files with keys
+**/scripts/

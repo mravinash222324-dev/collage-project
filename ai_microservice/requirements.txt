@@ -1,0 +1,18 @@
+fastapi
+uvicorn[standard]
+requests
+python-multipart
+# torch
+# transformers
+# sentence-transformers
+# sacremoses
+# scipy
+# openai-whisper 
+# librosa
+pillow
+google-genai
+google-api-core
+chromadb
+pypdf
+groq
+python-pptx

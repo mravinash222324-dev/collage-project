@@ -1,0 +1,9 @@
+src/components/AlumniPortal.tsx(10,11): error TS6133: 'navigate' is declared but its value is never read.
+src/components/Login.tsx(22,3): error TS6133: 'User' is declared but its value is never read.
+src/components/Login.tsx(23,3): error TS6133: 'Lock' is declared but its value is never read.
+src/components/ProjectCodebaseChat.tsx(8,5): error TS6133: 'Button' is declared but its value is never read.
+src/components/ProjectCodebaseChat.tsx(22,16): error TS6133: 'MessageSquare' is declared but its value is never read.
+src/components/Register.tsx(3,31): error TS6133: 'RouterLink' is declared but its value is never read.
+src/components/Register.tsx(10,3): error TS6133: 'Heading' is declared but its value is never read.
+src/components/Register.tsx(22,18): error TS6133: 'AnimatePresence' is declared but its value is never read.
+src/components/Register.tsx(30,3): error TS6133: 'User' is declared but its value is never read.
