@@ -1301,7 +1301,7 @@ const TeacherApprovedProjects: React.FC = () => {
                   <VStack align="start" pl={2}>
                     {riskResult.risk_factors?.map((f, i) => (
                       <HStack key={i} align="start">
-                        <Icon as={Alert} color="red.400" mt={1} size={14} />
+                        <Icon as={Lucide.AlertCircle} color="red.400" mt={1} boxSize="14px" />
                         <Text fontSize="sm" color="gray.300">{f}</Text>
                       </HStack>
                     ))}
@@ -1313,7 +1313,7 @@ const TeacherApprovedProjects: React.FC = () => {
                   <VStack align="start" pl={2}>
                     {riskResult.interventions?.map((suggestion, i) => (
                       <HStack key={i} align="start">
-                        <Icon as={Lucide.CheckCircle} color="blue.300" mt={1} size={14} />
+                        <Icon as={Lucide.CheckCircle} color="blue.300" mt={1} boxSize="14px" />
                         <Text fontSize="sm" color="white">{suggestion}</Text>
                       </HStack>
                     ))}

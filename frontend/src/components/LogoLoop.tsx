@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { useCallback, useEffect, useMemo, useRef, useState, memo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, memo } from 'react';
 import './LogoLoop.css';
 
 const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, COPY_HEADROOM: 2 };
@@ -116,6 +116,30 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, seqHeight, isHover
     }, [targetVelocity, seqWidth, seqHeight, isHovered, hoverSpeed, isVertical, trackRef]);
 };
 
+interface LogoLoopProps {
+    logos: Array<{
+        node: React.ReactNode;
+        title?: string;
+        alt?: string;
+        href?: string;
+        ariaLabel?: string;
+    }>;
+    speed?: number;
+    direction?: 'left' | 'right' | 'up' | 'down';
+    width?: string | number;
+    logoHeight?: number;
+    gap?: number;
+    pauseOnHover?: boolean;
+    hoverSpeed?: number;
+    fadeOut?: boolean;
+    fadeOutColor?: string;
+    scaleOnHover?: boolean;
+    renderItem?: (item: any) => React.ReactNode;
+    ariaLabel?: string;
+    className?: string;
+    style?: React.CSSProperties;
+}
+
 export const LogoLoop = memo(
     ({
         logos,
@@ -133,7 +157,7 @@ export const LogoLoop = memo(
         ariaLabel = 'Partner logos',
         className,
         style
-    }) => {
+    }: LogoLoopProps) => {
         const containerRef = useRef(null);
         const trackRef = useRef(null);
         const seqRef = useRef(null);
