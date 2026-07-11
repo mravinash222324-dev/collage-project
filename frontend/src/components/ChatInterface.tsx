@@ -65,7 +65,7 @@ const ChatInterface: React.FC<ChatProps> = ({ projectId, currentUser, teamMember
             }
 
             const response = await axios.get(
-                `http://127.0.0.1:8000/projects/${projectId}/messages/?${params.toString()}`,
+                `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/${projectId}/messages/?${params.toString()}`,
                 { headers: { Authorization: `Bearer ${token}` } }
             );
 
@@ -97,7 +97,7 @@ const ChatInterface: React.FC<ChatProps> = ({ projectId, currentUser, teamMember
             }
 
             await axios.post(
-                `http://127.0.0.1:8000/projects/${projectId}/messages/`,
+                `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/${projectId}/messages/`,
                 payload,
                 { headers: { Authorization: `Bearer ${token}` } }
             );

@@ -805,7 +805,7 @@ const StudentProjectDetails: React.FC = () => {
                                         try {
                                             const token = localStorage.getItem('accessToken');
                                             await axios.patch(
-                                                `http://127.0.0.1:8000/projects/${project.project_id}/update/`,
+                                                `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/${project.project_id}/update/`,
                                                 { github_repo_link: project.github_repo_link },
                                                 { headers: { Authorization: `Bearer ${token}` } }
                                             );

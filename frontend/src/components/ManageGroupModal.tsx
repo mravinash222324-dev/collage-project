@@ -64,7 +64,7 @@ interface ManageGroupModalProps {
   onGroupUpdated: (updatedGroup: Group) => void;
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_URL = import.meta.env.VITE_API_URL || `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}`;
 
 const toNumericId = (val: GroupUserRef): number => {
   if (typeof val === 'number') return val;

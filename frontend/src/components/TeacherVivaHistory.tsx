@@ -53,7 +53,7 @@ const TeacherVivaHistory: React.FC = () => {
         const fetchHistory = async () => {
             try {
                 const token = localStorage.getItem('accessToken');
-                const response = await axios.get(`http://127.0.0.1:8000/teacher/projects/${projectId}/viva-history/`, {
+                const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/teacher/projects/${projectId}/viva-history/`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setSessions(response.data);

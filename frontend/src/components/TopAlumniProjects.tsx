@@ -107,7 +107,7 @@ const TopAlumniProjects: React.FC = () => {
   const fetchTopProjects = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://127.0.0.1:8000/alumni/top-projects/');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/alumni/top-projects/`);
       setProjects(response.data);
       setError('');
     } catch (err) {
@@ -127,7 +127,7 @@ const TopAlumniProjects: React.FC = () => {
     setLoading(true);
     setIsSearching(true);
     try {
-      const response = await axios.get(`http://127.0.0.1:8000/alumni/search/?q=${encodeURIComponent(searchQuery)}`);
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/alumni/search/?q=${encodeURIComponent(searchQuery)}`);
       setProjects(response.data);
       setError('');
     } catch (err) {

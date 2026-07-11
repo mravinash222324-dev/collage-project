@@ -593,7 +593,7 @@ const TeacherAssignmentManager: React.FC = () => {
                                                         {sub.file && (
                                                             <Button
                                                                 as="a"
-                                                                href={sub.file.startsWith('http') ? sub.file : `http://127.0.0.1:8000${sub.file}`}
+                                                                href={sub.file.startsWith('http') ? sub.file : `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}${sub.file}`}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
                                                                 download

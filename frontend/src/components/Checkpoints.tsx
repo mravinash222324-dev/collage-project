@@ -23,7 +23,7 @@ const Checkpoints: React.FC = () => {
             const token = localStorage.getItem('accessToken');
             // Assuming the student has one active project or we get the first one
             // We might need a specific endpoint for "my project"
-            const response = await axios.get('http://127.0.0.1:8000/projects/my_project/', {
+            const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/my_project/`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setProject(response.data);
@@ -32,7 +32,7 @@ const Checkpoints: React.FC = () => {
             // Fallback: try listing projects and picking the first one
             try {
                 const token = localStorage.getItem('accessToken');
-                const response = await axios.get('http://127.0.0.1:8000/projects/', {
+                const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 if (response.data && response.data.length > 0) {

@@ -142,7 +142,7 @@ const TeacherProgressLog: React.FC = () => {
         try {
             const token = localStorage.getItem('accessToken');
             await axios.post(
-                `http://127.0.0.1:8000/progress-updates/${updateId}/decision/`,
+                `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/progress-updates/${updateId}/decision/`,
                 { action },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -173,7 +173,7 @@ const TeacherProgressLog: React.FC = () => {
     const handleDeepDive = async () => {
         setGeneratingReport(true);
         try {
-            const response = await axios.post('http://127.0.0.1:8001/generate-deep-report', {
+            const response = await axios.post(`${import.meta.env.VITE_AI_URL || 'http://127.0.0.1:8001'}/generate-deep-report`, {
                 student_name: logs[0]?.author_username || "Student",
                 project_title: "Project " + projectId,
                 logs: logs.map(l => l.update_text),
@@ -204,14 +204,14 @@ const TeacherProgressLog: React.FC = () => {
                 if (!token) { navigate('/'); return; }
 
                 const logsResponse = await axios.get(
-                    `http://127.0.0.1:8000/projects/${projectId}/progress-logs/`,
+                    `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/${projectId}/progress-logs/`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
                 setLogs(logsResponse.data);
 
                 try {
                     const cpResponse = await axios.get(
-                        `http://127.0.0.1:8000/projects/${projectId}/checkpoints/`,
+                        `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/${projectId}/checkpoints/`,
                         { headers: { Authorization: `Bearer ${token}` } }
                     );
                     setCheckpoints(cpResponse.data);
@@ -220,7 +220,7 @@ const TeacherProgressLog: React.FC = () => {
                 }
 
                 const reviewsResponse = await axios.get(
-                    `http://127.0.0.1:8000/projects/${projectId}/review-code/`,
+                    `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/${projectId}/review-code/`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
 

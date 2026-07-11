@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import api from '../config/api';
 // Fallback for image/file URLs if not absolute
-const API_BASE_URL = 'http://127.0.0.1:8000'; // Consider moving to config
+const API_BASE_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}`; // Consider moving to config
 import { useNavigate } from 'react-router-dom';
 import {
   Box,
@@ -362,7 +362,7 @@ const TeacherApprovedProjects: React.FC = () => {
     console.log("Sending Risk Payload:", riskPayload);
 
     try {
-      const response = await api.post('http://127.0.0.1:8001/analyze-student-risk', riskPayload);
+      const response = await api.post(`${import.meta.env.VITE_AI_URL || 'http://127.0.0.1:8001'}/analyze-student-risk`, riskPayload);
       setRiskResult(response.data);
     } catch (error) {
       console.error("Risk Analysis Failed", error);

@@ -18,7 +18,7 @@ const CodeReviewWrapper: React.FC = () => {
                 }
 
                 // Try to get the student's project
-                const response = await axios.get('http://127.0.0.1:8000/projects/my_project/', {
+                const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/my_project/`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
@@ -32,7 +32,7 @@ const CodeReviewWrapper: React.FC = () => {
                 // Fallback: try listing projects
                 try {
                     const token = localStorage.getItem('accessToken');
-                    const response = await axios.get('http://127.0.0.1:8000/projects/', {
+                    const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/`, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     if (response.data && response.data.length > 0) {

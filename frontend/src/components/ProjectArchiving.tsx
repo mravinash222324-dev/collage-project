@@ -17,7 +17,7 @@ const ProjectArchiving: React.FC = () => {
         return;
       }
       
-      const response = await axios.get('http://127.0.0.1:8000/projects/all/', {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/all/`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -38,7 +38,7 @@ const ProjectArchiving: React.FC = () => {
   const handleStatusChange = async (projectId: number, status: 'Completed' | 'Archived') => {
     try {
       const token = localStorage.getItem('accessToken');
-      await axios.patch(`http://127.0.0.1:8000/projects/archive/${projectId}/`, { status }, {
+      await axios.patch(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/archive/${projectId}/`, { status }, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

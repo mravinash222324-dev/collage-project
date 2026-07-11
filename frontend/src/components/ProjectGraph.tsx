@@ -38,7 +38,7 @@ const ProjectGraph: React.FC<ProjectGraphProps> = ({ project, tasks, onClose }) 
                 tasks: tasks.map(t => t.title)
             };
 
-            const res = await axios.post('http://127.0.0.1:8001/generate-project-graph', payload);
+            const res = await axios.post(`${import.meta.env.VITE_AI_URL || 'http://127.0.0.1:8001'}/generate-project-graph`, payload);
 
             if (res.data && res.data.nodes) {
                 setGraphData(res.data);

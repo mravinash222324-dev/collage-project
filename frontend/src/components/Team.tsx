@@ -26,7 +26,7 @@ const Team: React.FC = () => {
         const fetchTeam = async () => {
             try {
                 const token = localStorage.getItem('accessToken');
-                const response = await axios.get('http://127.0.0.1:8000/projects/my_project/', {
+                const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/projects/my_project/`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setProject(response.data);
